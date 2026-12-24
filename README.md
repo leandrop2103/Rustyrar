@@ -97,11 +97,17 @@ rustyrar.exe test bundle.zip
 
 ## Localization (i18n)
 
-RustyRAR supports multiple languages with automatic English (`en`) fallback.
+Both the native desktop GUI (`rustyrar-native`) and the CLI (`rustyrar`) share a single zero-dependency translation table in `crates/rustyrar-native/src/i18n.rs`, supporting 7 languages with automatic English (`en`) fallback:
+
+- `en` — English
+- `es` — Español
+- `tr` — Türkçe
+- `de` — Deutsch
+- `fr` — Français
+- `pt` — Português (also accepts `pt-BR` / `pt_BR.UTF-8`)
+- `ru` — Русский
 
 ### CLI (`rustyrar`)
-
-Translations live in `locales/` (`locales/en.yml`, `locales/pt-BR.yml`) and are compiled directly into the binary via [`rust-i18n`](https://crates.io/crates/rust-i18n).
 
 Locale precedence:
 
@@ -110,16 +116,15 @@ Locale precedence:
 3. Windows UI language (`GetUserDefaultUILanguage`)
 4. Fallback to English (`en`)
 
-To add a new language:
-
-1. Copy `locales/en.yml` to `locales/<code>.yml` (e.g. `locales/es.yml`) and translate the values.
-2. Add the locale code to `SUPPORTED_LOCALES` and `normalize_locale` in `crates/rustyrar-cli/src/i18n.rs`.
-3. Optionally map its Windows LANGID in `windows_ui_language()`.
-4. Run `cargo test -p rustyrar-cli` to verify loading and fallback behavior.
-
 ### Native Desktop GUI (`rustyrar-native`)
 
-The native `eframe` desktop app already includes a built-in language selector (English, Español, Türkçe, Deutsch, Français, Português, Русский) persisted in `native_settings.json` (`language`).
+Select your language from the built-in menu; the choice is persisted in `native_settings.json` (`language`).
+
+### Adding a new language
+
+1. Add the variant to `Language`, `Language::ALL`, `code()`, `label()`, and `windows_ui_language()` in `crates/rustyrar-native/src/i18n.rs`.
+2. Add a matching `static XX: &[(&str, &str)]` table and wire it into `tr()` and `tests::tables()`.
+3. Run `cargo test -p rustyrar-cli` to verify every key and `{}` placeholder matches English.
 
 ## Workspace Layout
 
